@@ -1,121 +1,135 @@
-
-### Descripción de la Base de Datos
-
-La base de datos está diseñada para gestionar información sobre servicios, ciudades, su relación, y la información de la organización. A continuación, se describen las tablas y sus relaciones:
+Aquí tienes un ejemplo de documentación en formato Markdown (`.md`) para un wiki de tu proyecto:
 
 ---
 
-#### **Tabla: `Servicios`**
-Esta tabla almacena información sobre los servicios ofrecidos.
+# FutuProyect Wiki
 
-- **Columnas:**
-  - `id` (BIGINT UNSIGNED, PRIMARY KEY, AUTO_INCREMENT): Identificador único del servicio.
-  - `Nombre` (VARCHAR(255), NOT NULL): Nombre del servicio.
-  - `Costo` (BIGINT, NOT NULL): Costo del servicio.
-  - `Duracion` (BIGINT, NOT NULL): Duración del servicio (en minutos, horas, etc.).
-  - `Descripcion` (BIGINT, NOT NULL): Descripción del servicio.
-  - `Tipo` (VARCHAR(255), NOT NULL): Tipo de servicio.
-  - `Min integrantes` (BIGINT, NOT NULL): Número mínimo de integrantes requeridos.
-  - `Max integrantes` (BIGINT, NOT NULL): Número máximo de integrantes permitidos.
+## Índice
+1. Descripción del Proyecto
+2. Estructura del Proyecto
+3. Tecnologías Utilizadas
+4. Instalación y Configuración
+5. Guía de Uso
+6. Contribución
+7. Contacto
 
 ---
 
-#### **Tabla: `Nosotros`**
-Esta tabla almacena información sobre la organización.
-
-- **Columnas:**
-  - `id` (BIGINT UNSIGNED, PRIMARY KEY, AUTO_INCREMENT): Identificador único.
-  - `Mision` (VARCHAR(255), NOT NULL): Misión de la organización.
-  - `Vision` (VARCHAR(255), NOT NULL): Visión de la organización.
-  - `Equipo` (VARCHAR(255), NOT NULL): Información sobre el equipo.
-  - `Jerarquia` (VARCHAR(255), NOT NULL): Información sobre la jerarquía organizacional.
+## Descripción del Proyecto
+**FutuProyect** es una plataforma web dedicada a la investigación y desarrollo de proyectos tecnológicos. Su objetivo es impulsar la innovación y ofrecer soluciones creativas a los desafíos del futuro. El sitio incluye:
+- Información sobre servicios tecnológicos.
+- Experiencias de proyectos realizados.
+- Un formulario de contacto para consultas y solicitudes.
 
 ---
 
-#### **Tabla: `Ciudades`**
-Esta tabla almacena información sobre las ciudades.
+## Estructura del Proyecto
+El proyecto está organizado de la siguiente manera:
 
-- **Columnas:**
-  - `id` (BIGINT UNSIGNED, PRIMARY KEY, AUTO_INCREMENT): Identificador único de la ciudad.
-  - `Nombre` (VARCHAR(255), NOT NULL): Nombre de la ciudad.
-
----
-
-#### **Tabla: `ServiciosCiudades`**
-Esta tabla representa la relación entre los servicios y las ciudades donde están disponibles.
-
-- **Columnas:**
-  - `id` (BIGINT UNSIGNED, PRIMARY KEY, AUTO_INCREMENT): Identificador único del registro.
-  - `idServicio` (BIGINT UNSIGNED, NULL): Identificador del servicio (relación con la tabla `Servicios`).
-  - `idCiudad` (BIGINT UNSIGNED, NOT NULL): Identificador de la ciudad (relación con la tabla `Ciudades`).
-
-- **Relaciones:**
-  - `idCiudad` tiene una clave foránea que referencia a `Ciudades(id)`.
-  - `idServicio` tiene una clave foránea que referencia a `Servicios(id)`.
-
----
-
-### Relaciones entre Tablas
-
-1. **`Servicios` y `ServiciosCiudades`:**
-   - Relación de uno a muchos.
-   - Un servicio puede estar disponible en múltiples ciudades.
-
-2. **`Ciudades` y `ServiciosCiudades`:**
-   - Relación de uno a muchos.
-   - Una ciudad puede tener múltiples servicios disponibles.
-
----
-
-### Código SQL para Crear la Base de Datos
-
-```sql
-CREATE TABLE `Servicios`(
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `Nombre` VARCHAR(255) NOT NULL,
-    `Costo` BIGINT NOT NULL,
-    `Duracion` BIGINT NOT NULL,
-    `Descripcion` BIGINT NOT NULL,
-    `Tipo` VARCHAR(255) NOT NULL,
-    `Min integrantes` BIGINT NOT NULL,
-    `Max integrantes` BIGINT NOT NULL
-);
-
-CREATE TABLE `Nosotros`(
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `Mision` VARCHAR(255) NOT NULL,
-    `Vision` VARCHAR(255) NOT NULL,
-    `Equipo` VARCHAR(255) NOT NULL,
-    `Jerarquia` VARCHAR(255) NOT NULL
-);
-
-CREATE TABLE `Ciudades`(
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `Nombre` VARCHAR(255) NOT NULL
-);
-
-CREATE TABLE `ServiciosCiudades`(
-    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    `idServicio` BIGINT UNSIGNED NULL,
-    `idCiudad` BIGINT UNSIGNED NOT NULL
-);
-
-ALTER TABLE `ServiciosCiudades` 
-    ADD CONSTRAINT `serviciosciudades_idciudad_foreign` FOREIGN KEY(`idCiudad`) REFERENCES `Ciudades`(`id`);
-
-ALTER TABLE `ServiciosCiudades` 
-    ADD CONSTRAINT `serviciosciudades_idservicio_foreign` FOREIGN KEY(`idServicio`) REFERENCES `Servicios`(`id`);
+```
+FutuProyect/
+├── css/
+│   ├── estilos.css          # Estilos personalizados del proyecto
+├── imagenes/
+│   ├── logo.png             # Logo del proyecto
+│   ├── ejemplo.jpg          # Imágenes utilizadas en las páginas
+├── js/
+│   ├── api.js               # Lógica para consumir APIs
+│   ├── cargarDatos.js       # Scripts para cargar datos dinámicos
+├── paginas/
+│   ├── index.html           # Página principal
+│   ├── servicios.html       # Página de servicios
+│   ├── experiencia.html     # Página de experiencias
+│   ├── registro.html        # Página de contacto
+├── README.md                # Documentación del proyecto
 ```
 
 ---
 
-### Notas Adicionales
-
-- Todas las tablas utilizan claves primarias (`id`) para garantizar la unicidad de los registros.
-- Las claves foráneas en la tabla `ServiciosCiudades` aseguran la integridad referencial entre las tablas `Servicios` y `Ciudades`.
-- La base de datos está diseñada para ser escalable y permitir la gestión eficiente de servicios y su disponibilidad en diferentes ciudades.
+## Tecnologías Utilizadas
+El proyecto utiliza las siguientes tecnologías:
+- **HTML5**: Para la estructura del contenido.
+- **CSS3**: Para el diseño y estilos personalizados.
+- **Bootstrap 5**: Para un diseño responsivo y componentes predefinidos.
+- **JavaScript**: Para la lógica de interacción y consumo de APIs.
+- **jQuery**: Para simplificar las operaciones DOM y AJAX.
+- **SweetAlert2**: Para mostrar alertas estilizadas.
+- **API REST**: Para consumir datos dinámicos desde el backend.
 
 ---
+
+## Instalación y Configuración
+Sigue estos pasos para configurar el proyecto en tu entorno local:
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/tu-usuario/futuproject.git
+   cd futuproject
+   ```
+
+2. **Configurar un servidor local:**
+   - Puedes usar [XAMPP](https://www.apachefriends.org/) o [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) para ejecutar el proyecto.
+
+3. **Abrir el proyecto:**
+   - Abre el archivo index.html en tu navegador.
+
+4. **Configurar la API:**
+   - Asegúrate de que la API esté disponible en `http://localhost/`.
+
+---
+
+## Guía de Uso
+### Navegación
+- **Inicio:** Página principal con una introducción al proyecto.
+- **Nuestros Servicios:** Lista de servicios tecnológicos ofrecidos.
+- **Experiencias:** Muestra proyectos realizados con imágenes y descripciones.
+- **Contáctenos:** Formulario para enviar consultas o solicitudes.
+
+### Funcionalidades
+1. **Carga dinámica de datos:**
+   - Los servicios y experiencias se cargan dinámicamente desde una API utilizando AJAX.
+2. **Formulario de contacto:**
+   - Valida los campos antes de enviar la información.
+3. **Diseño responsivo:**
+   - Compatible con dispositivos móviles, tablets y escritorios.
+
+---
+
+## Contribución
+Si deseas contribuir al proyecto, sigue estos pasos:
+
+1. Haz un fork del repositorio.
+2. Crea una nueva rama para tu funcionalidad:
+   ```bash
+   git checkout -b nueva-funcionalidad
+   ```
+3. Realiza tus cambios y haz un commit:
+   ```bash
+   git commit -m "Descripción de los cambios"
+   ```
+4. Envía tus cambios al repositorio remoto:
+   ```bash
+   git push origin nueva-funcionalidad
+   ```
+5. Crea un Pull Request en GitHub.
+
+---
+
+## Contacto
+Si tienes preguntas o sugerencias, no dudes en contactarnos:
+
+- **Correo:** info@coningenio.cl
+- **Teléfono:** +56 2 1234 5678
+- **Dirección:** Av. Providencia 1234, Oficina 601, Providencia, Santiago, Chile
+
+---
+
+## Licencia
+Este proyecto está bajo la licencia **MIT**. Puedes usarlo, modificarlo y distribuirlo libremente.
+
+---
+
+Este archivo puede ser guardado como `README.md` o utilizado en la sección de Wiki de tu repositorio. Si necesitas más detalles o personalización, házmelo saber. 😊
 
 Este diseño permite gestionar de manera eficiente la información de servicios, ciudades y su relación, además de incluir información organizacional.
 ![CONTACTO](https://github.com/user-attachments/assets/3d466ec6-0240-4d92-a93a-bd0c74067dee)
